@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3](https://github.com/mechiland/translate-now/compare/v0.5.2...v0.5.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* keep PDF translations in serif when the original font name is unknown ([#29](https://github.com/mechiland/translate-now/issues/29)) ([3ba94fe](https://github.com/mechiland/translate-now/commit/3ba94fed5681069657694aedcc4e6ace334d5fe1))
+
 ## [0.5.2](https://github.com/mechiland/translate-now/compare/v0.5.1...v0.5.2) (2026-11-25)
 
 
