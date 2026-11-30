@@ -6,6 +6,7 @@ import { createBatches } from '../translate/batching';
 import type { SegmentResult } from '../translate/translator';
 import { ATOM_TAG_RE, parseInlineLinks } from '../dom/links';
 import { classifyFont, type FontInfo, type PdfJsFont } from './fonts';
+import { measureFontFamily } from './fontShape';
 import {
   extractBlocks,
   type FontMetrics,
@@ -640,7 +641,12 @@ export class PdfViewer {
         } catch {
           // Unknown font: classified by its (missing) name.
         }
-        info = classifyFont(font);
+        const f = font;
+        info = classifyFont(f, () =>
+          f?.loadedName && !f.missingFile && !f.isType3Font
+            ? measureFontFamily(f.loadedName)
+            : undefined,
+        );
         fonts.set(id, info);
       }
       return info;
